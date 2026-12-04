@@ -1,0 +1,53 @@
+table,column,dtype,Not_null,unique,key,meaning
+olist_customers_dataset,customer_id,str,99441,99441,PK,Customer ID given to each order (links to orders)
+olist_customers_dataset,customer_unique_id,str,99441,96096,-,Unique ID of the real customer; one person can have many customer_ids
+olist_customers_dataset,customer_zip_code_prefix,int64,99441,14994,Links to geolocation by zip prefix (non-unique),First digits of the customer's zip code
+olist_customers_dataset,customer_city,str,99441,4119,-,Customer city
+olist_customers_dataset,customer_state,str,99441,27,-,Customer state
+olist_geolocation_dataset,geolocation_zip_code_prefix,int64,1000163,19015,No unique key (prefix repeats),First digits of the zip code (repeats across rows)
+olist_geolocation_dataset,geolocation_lat,float64,1000163,717372,-,Latitude
+olist_geolocation_dataset,geolocation_lng,float64,1000163,717615,-,Longitude
+olist_geolocation_dataset,geolocation_city,str,1000163,8011,-,City name
+olist_geolocation_dataset,geolocation_state,str,1000163,27,-,State
+olist_orders_dataset,order_id,str,99441,99441,PK,Unique order ID
+olist_orders_dataset,customer_id,str,99441,99441,FK -> customers,Customer who placed the order (links to customers)
+olist_orders_dataset,order_status,str,99441,8,-,"Order status (delivered, shipped, canceled, etc.)"
+olist_orders_dataset,order_purchase_timestamp,str,99441,98875,-,When the customer placed the order
+olist_orders_dataset,order_approved_at,str,99281,90733,-,When payment was approved
+olist_orders_dataset,order_delivered_carrier_date,str,97658,81018,-,When the order was handed to the carrier
+olist_orders_dataset,order_delivered_customer_date,str,96476,95664,-,When the customer received the order
+olist_orders_dataset,order_estimated_delivery_date,str,99441,459,-,Delivery date promised to the customer
+olist_order_items_dataset,order_id,str,112650,98666,"PK (composite), FK -> orders",Order this item belongs to
+olist_order_items_dataset,order_item_id,int64,112650,21,PK (composite),"Position of the item within the order (1, 2, 3...)"
+olist_order_items_dataset,product_id,str,112650,32951,FK -> products,Product that was bought
+olist_order_items_dataset,seller_id,str,112650,3095,FK -> sellers,Seller who sold the item
+olist_order_items_dataset,shipping_limit_date,str,112650,93318,-,Deadline for the seller to hand the item to the carrier
+olist_order_items_dataset,price,float64,112650,5968,-,Item price
+olist_order_items_dataset,freight_value,float64,112650,6999,-,Shipping cost charged for the item
+olist_order_payments_dataset,order_id,str,103886,99440,"PK (composite), FK -> orders",Order this payment belongs to
+olist_order_payments_dataset,payment_sequential,int64,103886,29,PK (composite),"Number of the payment when an order is paid in parts (1, 2, 3...)"
+olist_order_payments_dataset,payment_type,str,103886,5,-,"Payment method used (credit card, boleto, voucher, etc.)"
+olist_order_payments_dataset,payment_installments,int64,103886,24,-,Number of installments chosen
+olist_order_payments_dataset,payment_value,float64,103886,29077,-,Amount paid in this payment
+olist_order_reviews_dataset,review_id,str,99224,98410,PK (composite),Review ID
+olist_order_reviews_dataset,order_id,str,99224,98673,"PK (composite), FK -> orders",Order that was reviewed
+olist_order_reviews_dataset,review_score,int64,99224,5,-,Customer rating from 1 to 5
+olist_order_reviews_dataset,review_comment_title,str,11568,4527,-,Title of the review comment (often empty)
+olist_order_reviews_dataset,review_comment_message,str,40977,36159,-,Text of the review comment (often empty)
+olist_order_reviews_dataset,review_creation_date,str,99224,636,-,Date the review survey was sent
+olist_order_reviews_dataset,review_answer_timestamp,str,99224,98248,-,Date and time the customer answered the survey
+olist_products_dataset,product_id,str,32951,32951,PK,Unique product ID
+olist_products_dataset,product_category_name,str,32341,73,FK -> product_category_name_translation,Product category in Portuguese
+olist_products_dataset,product_name_lenght,float64,32341,66,-,Number of characters in the product name
+olist_products_dataset,product_description_lenght,float64,32341,2960,-,Number of characters in the product description
+olist_products_dataset,product_photos_qty,float64,32341,19,-,Number of photos of the product
+olist_products_dataset,product_weight_g,float64,32949,2204,-,Product weight in grams
+olist_products_dataset,product_length_cm,float64,32949,99,-,Product length in cm
+olist_products_dataset,product_height_cm,float64,32949,102,-,Product height in cm
+olist_products_dataset,product_width_cm,float64,32949,95,-,Product width in cm
+olist_sellers_dataset,seller_id,str,3095,3095,PK,Unique seller ID
+olist_sellers_dataset,seller_zip_code_prefix,int64,3095,2246,Links to geolocation by zip prefix (non-unique),First digits of the seller's zip code
+olist_sellers_dataset,seller_city,str,3095,611,-,Seller city
+olist_sellers_dataset,seller_state,str,3095,23,-,Seller state
+product_category_name_translation,product_category_name,str,71,71,PK,Category name in Portuguese
+product_category_name_translation,product_category_name_english,str,71,71,-,Category name in English
